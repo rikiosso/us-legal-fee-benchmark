@@ -6,6 +6,12 @@ I’d start in California and take the first five services nationwide before add
 
 [How it works](#how-it-works) · [Technical design](docs/design.md) · [Pilot results](docs/pilot.md) · [Decisions for review](#which-fees-belong-together) · [Python example](#run-the-example)
 
+## How it works
+
+[![Collection from Foursquare, a proposed State Bar check, independent readings by Haiku and Sonnet, Python checks, review and release](docs/pipeline.svg)](docs/pipeline.svg)
+
+I’d show the source and date for every verified listing. I’d publish a median when at least five independent firms quote fixed fees for comparable work.
+
 ## Phases
 
 | Phase | Proposed approach |
@@ -13,12 +19,6 @@ I’d start in California and take the first five services nationwide before add
 | **1 · California** | Start with LLC formation, incorporation, LLC operating agreements, contract review and NDAs. Use Foursquare to find firms and request State Bar records to check for gaps. |
 | **2 · More states** | Reuse the same service definitions across states. Check local filing charges and where each offer applies. Add states in parallel as coverage grows. |
 | **3 · More services** | Save full fee schedules from the start. Revisit them to identify other services and define which offers cover the same work across firms. |
-
-## How it works
-
-[![Collection from Foursquare, a proposed State Bar check, independent readings by Haiku and Sonnet, Python checks, review and release](docs/pipeline.svg)](docs/pipeline.svg)
-
-I’d show the source and date for every verified listing. I’d publish a median when at least five independent firms quote fixed fees for comparable work.
 
 ## What I’ve tested
 
