@@ -41,10 +41,18 @@ def compare(offers, group):
     return len(values), (values[0], median(map(Fraction, values)), values[-1])
 
 
+def describe(result):
+    firms, summary = result
+    if summary is None:
+        return f"{firms} firms, too few for a median"
+    low, mid, high = (f"${float(v) / 100:,.2f}" for v in summary)
+    return f"{firms} firms, low {low}, median {mid}, high {high}"
+
+
 if __name__ == "__main__":
     key = "CA / LLC formation / standard"
     rows = [Offer("A", key, 50000), Offer("A", key, 60000),
             Offer("B", key, 70000), Offer("C", key, 80000), Offer("D", key, 90000)]
-    print("Five offers, four firms", compare(rows, key))
+    print("Five offers from four firms:", describe(compare(rows, key)))
     rows.append(Offer("E", key, 65000, filing="included", included_cents=5000))
-    print("Six offers, five firms (low, median, high in cents)", compare(rows, key))
+    print("Add a fifth firm whose $650 includes a $50 filing charge:", describe(compare(rows, key)))

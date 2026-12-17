@@ -32,7 +32,7 @@ A missing description of redlines means *unspecified*. If a page gives a price f
 | Issue | My decision |
 | --- | --- |
 | **Price range** | Keep $1,050 to $6,500 for an established business’s operating agreement as one range. Neither endpoint nor the midpoint belongs in the fixed-fee median. |
-| **Page tiers** | Keep all three review minimums, $495 up to 10 pages, $595 for 11 to 25 and $725 for 26 to 50. Compare equivalent lengths. No tier has priority. |
+| **Page tiers** | Keep all three review minimums, $495 up to 10 pages, $595 for 11 to 25 and $725 for 26 to 50. Compare equivalent lengths. No tier has priority. As starting prices, they stay out of the fixed-fee median. |
 | **Overlapping limits** | Another firm quotes $700 for 26 to 50 pages and a custom fee for 50 or more. Flag exactly 50 pages for clarification. Keep the optional $150 to $400 rush fee separate. |
 | **Members or entities** | Keep single-member and multi-member prices under LLC formation. “Single” and “dual” registration can refer to the number of LLCs. Leave membership unknown unless the firm specifies it. Never halve a dual registration price. |
 | **Scope of review** | A firm offered general, real estate, prenup and website terms reviews. Keep all four. Only the first belongs in general review. Record redlines and comments where stated. Feedback alone still qualifies. |

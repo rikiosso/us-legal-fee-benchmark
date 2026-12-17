@@ -61,7 +61,7 @@ The directory also contained stale entries and misclassified businesses. We reco
 
 ### What changed after collection
 
-Draw 348 was the only site with matching offers. It showed default Florida and general formation prices. The readers disagreed about geography. One follow-up also failed a reference check. I held all six offers. A separate check of the California link found three LLC tiers, each including a $70 filing fee. All three came from the same provider. I kept those observations outside the timed totals.
+The only site with matching offers showed default Florida and general formation prices. The readers disagreed about geography. One follow-up also failed a reference check. I held all six offers. A separate check of the California link found three LLC tiers, each including a $70 filing fee. All three came from the same provider. I kept those observations outside the timed totals.
 
 I added two changes and tested them offline. The crawler now gives California service links priority and handles restricted redirects between the same site's bare and www addresses for robots.txt. Neither change has a measured live gain yet.
 
