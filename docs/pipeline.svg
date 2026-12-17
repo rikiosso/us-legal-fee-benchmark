@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 865" width="1120" height="865" role="img"><title>California pilot and proposed release path</title><rect width="1120" height="865" fill="#f7f9fc"/>
+<text x="30" y="44" font-size="32" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#142d47">How a published fee reaches the benchmark</text>
+<text x="30" y="78" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">CALIFORNIA    /    PHASE 1</text>
+<text x="739" y="78" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Blue shading marks proposed steps</text>
+<rect x="30" y="106" width="320" height="119" rx="6" fill="#ffffff" stroke="#c2d0de" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="48" y="138" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">Foursquare + DuckDB</text>
+<text x="48" y="164" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Screen California websites</text>
+<text x="48" y="186" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Merge likely duplicates</text>
+<text x="48" y="208" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Freeze a random sample</text>
+<rect x="400" y="106" width="320" height="119" rx="6" fill="#ffffff" stroke="#c2d0de" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="418" y="138" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">Python + HTTPX</text>
+<text x="418" y="164" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Check robots.txt and delays</text>
+<text x="418" y="186" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Follow site links and sitemaps</text>
+<text x="418" y="208" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Render JavaScript if needed</text>
+<rect x="770" y="106" width="320" height="119" rx="6" fill="#ffffff" stroke="#c2d0de" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="788" y="138" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">Evidence store</text>
+<text x="788" y="164" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Original HTML and rendered copy</text>
+<text x="788" y="186" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Source URL, date and SHA-256</text>
+<text x="788" y="208" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Keep failed visits separate</text>
+<path d="M350 165 L399 165 m-8 -5 L399 165 l-8 5" stroke="#50709d" stroke-width="2" fill="none"/>
+<path d="M720 165 L769 165 m-8 -5 L769 165 l-8 5" stroke="#50709d" stroke-width="2" fill="none"/>
+<rect x="30" y="269" width="320" height="119" rx="6" fill="#e6efff" stroke="#7591b5" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="48" y="301" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">State Bar request</text>
+<text x="48" y="327" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Law corporations and LLPs</text>
+<text x="48" y="349" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Check matches and missing firms</text>
+<text x="48" y="371" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Retain unresolved identities</text>
+<path d="M190 269 L190 226 m5 8 L190 226 l-5 8" stroke="#50709d" stroke-width="2" fill="none"/>
+<rect x="770" y="269" width="320" height="119" rx="6" fill="#ffffff" stroke="#c2d0de" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="788" y="301" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">Haiku and Sonnet</text>
+<text x="788" y="327" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Independent JSON responses</text>
+<text x="788" y="349" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Exact quote, fee, work and terms</text>
+<text x="788" y="371" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Record location evidence</text>
+<path d="M930 225 L930 268 m-5 -8 L930 268 l5 -8" stroke="#50709d" stroke-width="2" fill="none"/>
+<rect x="400" y="269" width="320" height="119" rx="6" fill="#ffffff" stroke="#c2d0de" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="418" y="301" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">Python checks</text>
+<text x="418" y="327" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Compare readings and quotes</text>
+<text x="418" y="349" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Account for each dollar amount</text>
+<text x="418" y="371" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Recheck omissions and repeats</text>
+<path d="M770 328 L721 328 m8 5 L721 328 l8 -5" stroke="#50709d" stroke-width="2" fill="none"/>
+<rect x="400" y="433" width="320" height="119" rx="6" fill="#ffffff" stroke="#c2d0de" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="418" y="465" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">Review the evidence</text>
+<text x="418" y="491" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Confirm provider and market</text>
+<text x="418" y="513" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Resolve scope and filing charges</text>
+<text x="418" y="535" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Keep the source and decision</text>
+<path d="M560 388 L560 432 m-5 -8 L560 432 l5 -8" stroke="#50709d" stroke-width="2" fill="none"/>
+<rect x="770" y="433" width="320" height="119" rx="6" fill="#fff4e5" stroke="#c2d0de" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="788" y="465" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#914618">Hold for review</text>
+<text x="788" y="491" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Missing or conflicting evidence</text>
+<text x="788" y="513" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Record why the offer is on hold</text>
+<text x="788" y="535" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Recheck before inclusion</text>
+<path d="M720 492 L769 492 m-8 -5 L769 492 l-8 5" stroke="#50709d" stroke-width="2" fill="none"/>
+<rect x="30" y="433" width="320" height="119" rx="6" fill="#e6efff" stroke="#7591b5" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="48" y="465" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">Verified offers</text>
+<text x="48" y="491" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">One record per distinct tier</text>
+<text x="48" y="513" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Retain ranges and minimums</text>
+<text x="48" y="535" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Keep itemized charges separate</text>
+<path d="M400 492 L351 492 m8 5 L351 492 l8 -5" stroke="#50709d" stroke-width="2" fill="none"/>
+<rect x="30" y="598" width="320" height="119" rx="6" fill="#e6efff" stroke="#7591b5" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="48" y="630" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">MySQL + pandas</text>
+<text x="48" y="656" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Group equivalent packages</text>
+<text x="48" y="678" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">One fixed fee per independent firm</text>
+<text x="48" y="700" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Check common ownership</text>
+<path d="M190 552 L190 597 m-5 -8 L190 597 l5 -8" stroke="#50709d" stroke-width="2" fill="none"/>
+<rect x="400" y="598" width="320" height="119" rx="6" fill="#e6efff" stroke="#7591b5" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="418" y="630" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">At least five firms?</text>
+<text x="418" y="656" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Yes   Add median, count and range</text>
+<text x="418" y="678" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">No    Keep individual listings</text>
+<text x="418" y="700" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Recount after any withdrawal</text>
+<path d="M350 657 L399 657 m-8 -5 L399 657 l-8 5" stroke="#50709d" stroke-width="2" fill="none"/>
+<rect x="770" y="598" width="320" height="119" rx="6" fill="#e6efff" stroke="#7591b5" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="788" y="630" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#164baa">Release review</text>
+<text x="788" y="656" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Test on unseen firms</text>
+<text x="788" y="678" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Check the edition and its sources</text>
+<text x="788" y="700" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#142d47">Both teams approve in writing</text>
+<path d="M720 657 L769 657 m-8 -5 L769 657 l-8 5" stroke="#50709d" stroke-width="2" fill="none"/>
+<path d="M930 717 L930 758 m-5 -8 L930 758 l5 -8" stroke="#50709d" stroke-width="2" fill="none"/>
+<rect x="30" y="760" width="1060" height="76" rx="6" fill="#142d47"/>
+<text x="50" y="805" font-size="24" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#ffffff">One dated edition</text>
+<text x="365" y="804" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#ffffff">Website and download    /    Firm, scope, price, terms, source and date</text>
+</svg>
