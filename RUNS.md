@@ -4,6 +4,41 @@
 
 Each entry records the question, source population, selection rules, checks, cost and decision. For future runs, write the plan before spending, replay the routing on saved examples, then reconcile the results against the request ledger. Record failed experiments and changes alongside successful ones.
 
+## 18 December 2026 · California leads missed by the firm name filter
+
+**71 additional websites showed evidence of paid offers.** Across both California Overture groups and the deeper follow-up, 147 of 5,284 websites have at least one supported amount. The 670 observations can include repeats and products. Firm identity, service scope and the market where a fee applies still need verification.
+
+### Selection and results
+
+We tested whether the original name filter missed providers. Overture listed these 2,186 sites under open California attorney or law firm locations. Their business names did not match the original legal-name patterns. We checked every host against the register and kept these leads separate from the first 3,098. A directory label alone cannot establish who operates a site.
+
+| Stage | Result |
+|---|---:|
+| Hosts with saved pages | 1,253 of 2,186 |
+| Pages saved | 2,594 |
+| Pages read by Luna 6 after evidence checks | 2,592 |
+| Paid rows identified by Luna | 761 |
+| Source-backed candidates sent to Sol 6.2 | 630 across 73 hosts |
+| Amounts supported by the second reading | 495 across 71 hosts |
+| Both readings classified the offer as a paid service | 458 across 69 hosts |
+| Same service label, price wording and offer type | 187 across 29 hosts |
+
+**One website accounted for 160 of the 495 supported rows (32%).** That leaves 335 rows across the other 70 sites. That same website accounts for 90 of 187 exact matches. We will track providers separately so a single fee schedule does not dominate a market.
+
+We found supported amounts on 3.25% of the leads in this pass. The first group's initial crawl yielded 51 of 3,098 (1.65%). The groups and link priorities differed. Neither rate estimates how often California firms publish fees. After this pass, 12,973 Overture hosts remain outside the register, including broader legal services and unresolved listings.
+
+### How we checked the run
+
+We tested five hosts first, then used the same public HTTPS crawler with robots checks, at least three seconds between requests per host, up to eight requests and up to three saved pages. We expanded link selection to include consultation and service pages. We saved no page on 933 hosts. We recorded 197 DNS failures, 186 connection or TLS issues, 151 URL or redirect issues, 96 access denials, 75 robots issues, 62 timeouts and 166 other outcomes. A failed or blocked visit tells us nothing about pricing.
+
+We replayed the HTML and checked text hashes. We excluded two hosting placeholders. Luna read full staged text in batches by website. Three of the 42 pilot responses hit the output limit. We paused, reused the 39 completed readings and verified the pilot on three quoted amounts before scaling up. Luna returned 798 empty readings, flagged 123 as potentially incomplete and hit the output limit on 9 initial batches in total. We split long inputs into 30 smaller requests. All sections returned usable results for 6 of the affected batches, leaving 3 unresolved. The two pages with gaps covered document preparation and courier or filing rates. We retained partial results separately from benchmark offers.
+
+We required a paid service or product, a service label and a positive currency amount inside a literal price quote matching both text and HTML. We withheld 100 paid rows that failed those checks and skipped 31 duplicate rows. We corrected token formatting on 26 rows without changing the quoted price.
+
+We reconstructed each Sol request from Luna's results and checked the request hashes against the ledger. All 128 requests contained qualifying amounts. Sol received only the amount, excerpt and record ID. There were 0 responses with mismatched IDs and 0 extra item checks. No empty batches went to Sol. Of the 630 candidates, Sol rejected 29 and held 98. Another eight failed the final evidence check. Of 187 exact matches, 186 were service rows across 28 sites and one was a product. The 308 other supported amounts need a closer comparison of wording or scope.
+
+**Estimated API cost was $2.265 of $5**, including the pilot and retries. Luna made 1,416 requests ($0.725) and Sol made 128 ($1.539). We retained the observations separately from reconciled offers.
+
 ## 18 December 2026 · What did a deeper crawl add?
 
 **We found supported amounts on 25 more websites.** That brings the first California Overture group from 51 to 76 websites with at least one supported price. We examined all 1,422 hosts where the first crawl saved just one page. Of those, 15 already had a supported amount.
