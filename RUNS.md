@@ -6,20 +6,42 @@ Each entry records the question, source population, selection rules, checks, cos
 
 ## 18 December 2026 · All legal services and markets
 
-**In progress.** Which published fees can we recover from the same 21,519 pages if we keep the service and location as attributes? The source collection still reflects a California search. This is a broader reading of existing pages across 7,681 domains, with no new crawl.
+**Result.** Sol found evidence of a paid offer for 2,344 amounts across 400 domains. On 684 records across 153 domains, both models also agreed on the service label, price wording and whether the offer was a service or a product. Those 684 include 670 services and 14 products. The estimated API cost was **$13.71 of $25**.
 
-### What changes
+**Question.** What do we recover when we keep fees from every practice area and record location separately? We reused 21,519 saved pages from 7,681 domains. The original search focused on California. We made no new crawl and cannot infer national coverage.
 
-1. **Collect broadly.** Luna 6 reads 9,489 batches across all practice areas. Retain the original service, scope, pricing basis, amount, quote and source. Preserve bundles and tiers. Keep the office and the market separate. Missing location no longer discards a fee.
-2. **Check the evidence.** Python requires a paid service or product with a positive currency amount inside the price and the quoted passage. The passage must match the supplied text and text recovered from the saved original after whitespace normalization. Keep free offers, percentage-only terms and ambiguous amounts separately.
-3. **Verify only a price Luna identified.** Sol 6.2 gets an ID, the amount and its surrounding excerpt. It checks what the amount buys without seeing Luna’s classification. An empty or incomplete response alone can never trigger verification. There is no negative sample in this run.
-4. **Count observations before comparisons.** Keep earlier readings separate in the same database. Check for duplicates and distinguish agreement on a paid amount from agreement on the service and price wording. Provider identity, scope and market still need review before comparison.
+### How the checks worked
 
-### Pilot and controls
+1. **Extract.** Luna 6 read the saved text for each provider’s own offers. It kept ranges, tiers, bundles, billing units and conditions with the original wording and URL. We recorded office location separately from the market a fee applies to. An unknown market no longer excluded a fee.
+2. **Check the source.** Python required a positive currency amount within a quoted price. The passage had to appear both in Luna’s input and in text recovered from the saved page after normalizing whitespace. We skipped repeated combinations of domain, service, price, passage, type and billing basis.
+3. **Verify.** Sol 6.2 received up to five excerpts per request, each with an ID and the exact amount to check. It saw no service labels from Luna. To count, Sol had to identify a paid offer and return that amount in a price and a verbatim passage from the excerpt. For a range, agreement on one amount alone does not confirm both endpoints.
 
-The initial ten batches produced qualifying amounts in one batch. Five additional batches with previously observed prices expanded the pilot. Sol received three source-backed amounts in one request. The pilot cost about $0.02. A dense page reached the output limit, so truncated responses get one recovery pass in smaller sections.
+| Stage | Records |
+|---|---:|
+| Luna observations saved | 12,518 |
+| Marked as paid services or products | 3,924 |
+| Passed the source checks | 3,105 |
+| Sent to Sol after removing 99 repeats | 3,006 |
+| Supported by a second passage check | 2,344 |
+| Also matched on label, price text and type | 684 |
 
-The $25 ceiling covers both models, the pilot and retries. Each request reserves its maximum estimated cost before dispatch. The final audit reconciles Sol requests with individual Luna records. This design measures what passes the checks. It does not measure missed offers.
+We retained 6,560 free offers, 692 percentage terms and 1,342 other observations separately. Of the paid records, 819 failed the first checks. Sol held 432 for review and rejected 183. Another 42 failed the evidence checks. One reply repeated an ID, so we set aside all five items in that batch.
+
+### What the broader search added
+
+Of the 400 domains with supported amounts, 305 were absent from the previous California business fee shortlist. Both the scope and the verification method changed. The two runs overlap and their totals cannot be added.
+
+In 1,051 of the 1,660 records that fell short of a full wording match, the models agreed on price text and offer type but used different service labels. The next step is to review these labels against the quoted scope, then check provider identity, duplicates and market before comparing fees. No benchmark prices were released.
+
+### Pilot, coverage and cost
+
+The first ten batches yielded one batch with qualifying prices. We added five batches containing previously observed prices. Sol checked three amounts in one pilot request. The pilot cost about $0.02 and is included in the total.
+
+Of 9,489 planned batches, one reused an identical input and 28 reached the output limit. Luna returned usable results for 98 of 99 smaller sections on the recovery pass. One page remained partially covered. Luna flagged 954 responses as potentially incomplete.
+
+**Routing audit.** We reconstructed every request from the saved inputs and compared its hash with the request log. All 602 Sol batches and one retry traced back to a specific paid amount from Luna for every item. **Zero** checks came from the 4,169 empty Luna responses, including 498 flagged incomplete. We did not sample negatives, so this run cannot estimate how many offers Luna missed.
+
+**Cost.** The ledger reserved the maximum estimated cost before each request. It recorded $6.397 for Luna and $7.318 for Sol at uncached rates, including full reservations for ten attempts with no usage report. The total uses unrounded values.
 
 ## 18 December 2026 · California · Beyond the first five services
 
