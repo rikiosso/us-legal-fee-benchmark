@@ -4,6 +4,118 @@
 
 Each entry records the question, source population, selection rules, checks, cost and decision. For future runs, write the plan before spending, replay the routing on saved examples, then reconcile the results against the request ledger. Record failed experiments and changes alongside successful ones.
 
+## 18 December 2026 · First California crawl from Overture
+
+**Sol found support for 118 quoted amounts across 51 websites.** We started with the 3,098 Overture hosts absent from the register that passed the first screening below. We checked the register again before crawling. Each host has a separate attempt record.
+
+| Stage | Result |
+|---|---:|
+| Websites with at least one saved page | 1,872 of 3,098 |
+| Pages saved | 2,498 |
+| Websites showing any dollar amount | 397 |
+| Prices sent to Sol | 132 from 53 websites |
+| Amount supported | 118 from 51 websites |
+| Also agreed on service label, price wording and offer type | 40 from 19 websites |
+
+The last row is a subset of the supported amounts. Both readers identified 116 rows as legal work. They disagreed on whether the other two were products or services. Sol held 9 and rejected 1. Another 4 responses failed the final quote check. We kept the checks separate from the existing 3,625 provisional offer groups pending reconciliation of provider, terms, scope and fee market.
+
+### Collection
+
+We tested five sites first. We used the public HTML reader with robots checks, per-site delays, same-host links and sitemaps. We saved at most three pages per site and reproduced the text from the original bytes. We did not use paid rendering or retry blocked sites through another provider.
+
+We saved no page on 1,226 hosts. We grouped those attempts by the recorded reason.
+
+243 DNS · 182 URL or redirect · 272 connection or TLS · 77 robots · 140 access · 84 timeout · 228 other
+
+We saved only one page on 1,422 sites. On 26 of the 51 websites with supported prices, those prices appeared only on the second or third saved page. Those later pages accounted for 79 supported rows. A useful next test is to look for overlooked fee pages on a sample of sites with a single capture. This run cannot estimate how often California firms publish fees.
+
+### Extraction and checks
+
+Luna 6 read 2,498 pages from 1,872 hosts after checking for protected material and a known hosting placeholder. The first 17 batches had no eligible prices, so we expanded the pilot to 33 batches. We reused the responses. Luna returned 1,511 observations across all categories. Of the successful responses, 1,072 had no observations and 85 flagged possible omissions. All 1,959 initial batches returned usable responses.
+
+We required a paid service or product, a service label, a positive currency amount and a literal price within a quote that matched both the saved text and the HTML replay. Luna labeled 185 observations as paid. We skipped 3 repeated rows and withheld 50 rows with missing fields, ambiguous amounts or quotes that failed the evidence check. We recovered 2 additional checks by copying the exact currency token from Luna’s price wording when the separate token was blank or included a suffix. Both the quoted range and the hourly unit stayed intact.
+
+Sol 6.2 received only the amount, its surrounding excerpt and an ID. Two responses contained a wrong ID. We discarded both sets of judgments and rechecked those ten prices individually. This gives 142 checks on 132 separate rows. We reconstructed every request from the stored responses and compared hashes with the ledger. All 38 Sol requests contained qualifying Luna prices. No empty batches went to Sol.
+
+**Estimated API cost was $1.07 of the $5 cap.** The shared ledger includes the pilot and recovery attempts at standard uncached rates. Luna used 4,197,753 input and 686,069 output tokens across 1,959 requests ($0.763). Sol used 44,897 input and 22,162 output tokens ($0.311). No search tools ran.
+
+## 18 December 2026 · Checking prices on 1,125 saved pages
+
+**Sol supported 125 quoted amounts across 33 websites.** Both models identified 122 as legal work and one as a product. They disagreed on that distinction for two. The counts below describe the source lists. An office address alone cannot establish where a fee applies.
+
+| Source list | Pages | Websites | Prices checked | Amount supported | Websites with support | Stricter matches |
+|---|---:|---:|---:|---:|---:|---:|
+| California gaps | 92 | 48 | 36 | 29 | 7 | 9 |
+| North Carolina leads | 1,033 | 688 | 133 | 96 | 26 | 31 |
+| Total | 1,125 | 736 | 169 | 125 | 33 | 40 |
+
+A supported amount means Sol also found a paid offer with that amount in the quoted text. For 40 rows across 12 websites, the models also agreed on service label, price wording and offer type after normalizing case and spacing. The other 85 need review. Sol held 37 more and rejected seven. Scope, billing terms, market and repeat offers still need reconciliation. We kept the existing 3,625 provisional groups unchanged.
+
+### What we sent to each model
+
+1. We verified the saved HTML and text hashes. Luna 6 read all the saved text, including pages without obvious prices. We grouped pages by website. A 12-batch pilot included three paid excerpts for Sol. We reused the pilot responses. Three of 794 initial Luna batches reached the output limit. Nine smaller requests recovered all three. Of 800 successful responses, 490 returned no offers and 41 flagged possible incompleteness. Full page coverage does not measure how many offers we missed.
+2. Luna returned 678 observations. We kept 467 free, percentage or other observations out of verification. Of 211 labeled paid, 159 initially passed the evidence checks. We skipped three repeats with identical website, service, price, quote, type and billing basis. The first 156 checks supported 112 amounts.
+3. In eight cases Luna copied the price but left its separate currency field blank. In five it included a trailing plus sign. We copied the first exact currency amount from Luna's own price field and reran the same checks. The full terms, ranges and plus signs stayed in the source text. All 13 additional checks supported the amount. We withheld 39 other rows for missing fields, text mismatches or an ambiguous amount.
+4. Sol 6.2 received only an ID, a positive monetary amount and the surrounding text. Each candidate required a service label, the literal price within the quote and that quote in both saved text and text recovered from HTML. We rebuilt and checked every request against the ledger. All 35 Sol calls contained eligible prices from Luna. No empty batches or negative samples went to Sol.
+
+**Estimated cost was $0.72 against a $5 cap.** We used the project API with no search tools. The same ledger covered the pilot and recovery. Luna used 1,985,707 input and 298,491 output tokens over 803 calls ($0.348). Sol used 51,626 input and 26,872 output tokens ($0.372). These estimates use standard uncached rates. The previous discovery run had its own budget.
+
+## 18 December 2026 · Adding Overture to California discovery
+
+**Overture added 18,257 website leads outside the master register.** We staged 3,098 for the first crawl. We have yet to visit these sites or verify the firms behind them.
+
+We read the 16 December 2026 [Overture Maps Places release](https://docs.overturemaps.org/guides/places/). We filtered by California bounds, a California primary address in the US and the attorney or law firm and legal service categories. Of 58,113 places, 42,327 listed a usable website address. Lowercasing hostnames and removing leading www and trailing dots left 29,396 distinct hosts.
+
+| Comparison with the existing register | Hosts |
+|---|---:|
+| Already in the California Foursquare list | 11,102 |
+| Known elsewhere in the register | 37 |
+| New to the register | 18,257 |
+
+We kept both sources. Foursquare also has 7,719 hosts absent from this Overture selection. For the first crawl we prioritized open attorney or law firm listings with legal wording in the name, one unambiguous website and no exact normalized name match to an existing candidate. We screened for intermediaries, shared domains, nonfirm activity and possible aliases. We retained the other 15,159 new hosts separately, including broader legal services and uncertain matches. Different hosts can belong to one firm. This comparison used public data and local processing. No model calls or new firm crawls ran on these leads.
+
+## 18 December 2026 · Filling California gaps and testing North Carolina
+
+We checked whether a state list can yield new law firm websites, and revisited incomplete California crawl records. We used the same public HTML reader for both. These are selected groups with different starting points. The results cannot rank the two states by how often firms publish prices.
+
+| Source | Hosts attempted | Hosts with saved pages | Pages saved | Hosts showing a dollar amount |
+|---|---:|---:|---:|---:|
+| California gaps | 187 | 48 | 92 | 23 |
+| North Carolina leads | 1,058 | 689 | 1,034 | 127 |
+
+A dollar sign followed by a number can indicate a settlement, court charge or other amount. No fees were classified here. The register still has 3,625 provisional offer groups.
+
+### California
+
+Of 245 hosts without a direct attempt, we attempted 187. The remaining 58 include 14 with prior page or offer evidence, 29 directory or affiliate links, six questionable listings and nine held for access restrictions on related sites. At this point we had logged attempts for 18,763 of the 18,821 hosts in the original list. A crawl attempt can end at DNS, robots or an access restriction.
+
+### North Carolina
+
+We matched the [State Bar organization list](https://portal.ncbar.gov/Verification/corpList.aspx) against the [Overture Maps places dataset](https://docs.overturemaps.org/guides/places/) from 16 December 2026. We filtered by geographic bounds, North Carolina address and legal category, legal wording or a matching registered name. Of 5,433 organization names, 2,226 had a possible name match and 1,758 had at least one possible website. Some of these matches differ in legal suffix. We found 19 hosts already in the register. Of the 12 earlier name matches, two have the same host in both datasets, two have different hosts and eight lack a matching Overture record in this sample. We kept these separate.
+
+We selected 1,058 new hosts with a unique normalized whole-name match, a single website, a legal category and no recorded closure. We held ambiguous, missing, intermediary and previously known sites separately. Of the sites with captures, 548 showed the normalized organization name and 511 showed both that name and a North Carolina marker on one page. Those text checks cannot establish provider identity or the market for a particular fee.
+
+We tested small samples before scaling. The reader checks robots, paces requests, skips denied access and saves up to three pages per site. We re-read the raw HTML with the V0 reader and checked that every saved page reproduced the same text and hash. We kept one repeated hosting placeholder in the crawl history and excluded it from extraction. After checking the held-out inventory we staged 1,125 pages for future extraction. Existing offers and source evidence were unchanged.
+
+### Ten follow-up checks
+
+We ran ten Luna 6 requests with web search on the project API. Nine completed and New Jersey reached its output limit. We checked the references separately and kept access failures visible. We found no additional confirmed bulk roster of law firm websites.
+
+| State | Follow-up finding |
+|---|---|
+| [CT](https://ctbaradmissions.jud.ct.gov/attorney-links) | The committee links to Attorney/Firm Look-up. The lookup itself did not load. Bulk access and website fields remain unknown. |
+| FL | Luna located the Bar member directory and a membership data request. Direct reads were blocked. No request was filed. |
+| [IN](https://myble.courts.in.gov/lawoffice) | The examiners list registration for law offices organized as PCs, LLCs or LLPs. The portal requires login for account access. No public firm export confirmed. |
+| [MA](https://www.mass.gov/supreme-judicial-court-rules/supreme-judicial-court-rule-402-periodic-registration-of-attorneys) | The court describes attorney registration. The BBO lookup did not render. No firm roster confirmed. |
+| MD | Luna identified the Judiciary attorney listing. Direct reads were blocked. An admission record alone does not demonstrate current practice. |
+| ND | Luna located the court lawyer roster. The direct check could not confirm the search fields. |
+| [NJ](https://dspace.njstatelib.org/server/api/core/bitstreams/5db03f29-aa35-4d76-8962-98224dcb9143/content) | A 2012 Judiciary notice confirms an attorney index. The API answer hit the output limit. The live index and firm coverage remain unverified. |
+| SD | Luna identified a clerk-held attorney roll and separate entity filings. The statutory page required a browser. A public roster is unconfirmed. |
+| TN | Luna identified the Board of Professional Responsibility directory. Direct verification was blocked. |
+| [VT](https://www.vtcourts.gov/attorneys/attorney-licensing) | The judiciary links a dated Attorneys in Good Standing list. We verified the link on the licensing page and did not import individuals. |
+
+**Cost.** The API reported 451,181 input and 31,583 output tokens. We counted all 59 search records, including 4 without a completed status, at $0.01 each. Using conservative token rates gives an estimated upper bound of $0.84 against a $5 limit. [Pricing](https://developers.openai.com/api/docs/pricing). This stage used no paid website discovery, rendering or fee extraction.
+
 ## 18 December 2026 · Master register and official sources
 
 **Which firms have we already checked, and where can we find more?** We connected existing crawl logs, saved pages and price evidence to a private SQLite register. In parallel we checked public bar and court sources for all 50 states and DC. This run added no prices. It used no paid APIs and submitted no records requests.
