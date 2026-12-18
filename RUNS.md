@@ -4,6 +4,23 @@
 
 Each entry records the question, source population, selection rules, checks, cost and decision. For future runs, write the plan before spending, replay the routing on saved examples, then reconcile the results against the request ledger. Record failed experiments and changes alongside successful ones.
 
+## 18 December 2026 · All legal services and markets
+
+**In progress.** Which published fees can we recover from the same 21,519 pages if we keep the service and location as attributes? The source collection still reflects a California search. This is a broader reading of existing pages across 7,681 domains, with no new crawl.
+
+### What changes
+
+1. **Collect broadly.** Luna 6 reads 9,489 batches across all practice areas. Retain the original service, scope, pricing basis, amount, quote and source. Preserve bundles and tiers. Keep the office and the market separate. Missing location no longer discards a fee.
+2. **Check the evidence.** Python requires a paid service or product with a positive currency amount inside the price and the quoted passage. The passage must match the supplied text and text recovered from the saved original after whitespace normalization. Keep free offers, percentage-only terms and ambiguous amounts separately.
+3. **Verify only a price Luna identified.** Sol 6.2 gets an ID, the amount and its surrounding excerpt. It checks what the amount buys without seeing Luna’s classification. An empty or incomplete response alone can never trigger verification. There is no negative sample in this run.
+4. **Count observations before comparisons.** Keep earlier readings separate in the same database. Check for duplicates and distinguish agreement on a paid amount from agreement on the service and price wording. Provider identity, scope and market still need review before comparison.
+
+### Pilot and controls
+
+The initial ten batches produced qualifying amounts in one batch. Five additional batches with previously observed prices expanded the pilot. Sol received three source-backed amounts in one request. The pilot cost about $0.02. A dense page reached the output limit, so truncated responses get one recovery pass in smaller sections.
+
+The $25 ceiling covers both models, the pilot and retries. Each request reserves its maximum estimated cost before dispatch. The final audit reconciles Sol requests with individual Luna records. This design measures what passes the checks. It does not measure missed offers.
+
 ## 18 December 2026 · California · Beyond the first five services
 
 **Question.** How much business legal pricing can we recover from pages already collected if we remove the five-service limit?
