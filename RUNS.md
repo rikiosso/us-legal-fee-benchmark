@@ -4,6 +4,31 @@
 
 Each entry records the question, source population, selection rules, checks, cost and decision. For future runs, write the plan before spending, replay the routing on saved examples, then reconcile the results against the request ledger. Record failed experiments and changes alongside successful ones.
 
+## 18 December 2026 · What did a deeper crawl add?
+
+**We found supported amounts on 25 more websites.** That brings the first California Overture group from 51 to 76 websites with at least one supported price. We examined all 1,422 hosts where the first crawl saved just one page. Of those, 15 already had a supported amount.
+
+| Follow-up | Result |
+|---|---:|
+| Hosts with an HTTP response | 1,261 |
+| Hosts with new pages | 1,207 |
+| Additional pages saved | 3,223 |
+| Paid price candidates checked by Sol | 64 |
+| Amounts supported by the source | 57 rows across 33 hosts |
+| Same service label, price wording and offer type in both readings | 21 rows across 14 hosts |
+
+Of the supported rows, 46 came from websites where the first pass found no supported price. The other 11 came from 8 websites with earlier results. We count each website once across passes. Repeated offers, the scope of each service and the market where each price applies still need reconciliation.
+
+### What changed
+
+We reused the saved HTML and sitemaps to look beyond the original fee links. We followed same-site links to consultations, services, practice areas and nested sitemaps. We checked robots rules before reading, spaced requests by at least three seconds and limited each host to eight requests and three new pages. We held 3 sites after earlier access or server failures. No new page can also mean no suitable link, duplicate text or a failed request. It does not establish that a site publishes no prices.
+
+### Evidence and cost
+
+After a five-site crawl pilot, we replayed saved HTML and checked the text hashes. Luna 6 read 3,223 pages, including pages without a dollar sign. We required a paid service or product, a service label and a positive currency amount in a verbatim quote from the page. We suppressed repeated rows before sending Sol 6.2 the amount, excerpt and record ID. Luna labelled 81 rows as paid services. We withheld 16 for missing or mismatched evidence and skipped one duplicate. One of the 64 passed after we corrected the formatting of its currency token. Sol classified two of the 57 supported amounts as products. Both readings classified the other 55 as services. We kept the 36 rows where the readings differed separate from the 21 closer matches. The ledger replay verified 14 Sol requests covering 64 item checks, with zero empty requests. Luna flagged 36 responses as potentially incomplete and 0 batches lacked usable results.
+
+Estimated API cost was **$0.688 of $5**, including the pilot and retries. Luna made 1,260 requests ($0.574) and Sol made 14 ($0.114). This pass added one website with a supported amount per 129 extra pages, compared with one per 49 pages in the first pass. These groups were selected differently.
+
 ## 18 December 2026 · First California crawl from Overture
 
 **Sol found support for 118 quoted amounts across 51 websites.** We started with the 3,098 Overture hosts absent from the register that passed the first screening below. We checked the register again before crawling. Each host has a separate attempt record.
