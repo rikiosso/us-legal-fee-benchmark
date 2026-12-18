@@ -4,6 +4,111 @@
 
 Each entry records the question, source population, selection rules, checks, cost and decision. For future runs, write the plan before spending, replay the routing on saved examples, then reconcile the results against the request ledger. Record failed experiments and changes alongside successful ones.
 
+## 18 December 2026 · Geography across 624 websites
+
+**We kept all 3,625 offer groups.** We found contact addresses on 538 domains and provisional fee markets for 1,143 groups on 298 domains. The two fields answer different questions. A provider can advertise a price outside the state where it has an office.
+
+| Evidence for the advertised market | Groups |
+|---|---:|
+| Two models agreed on the market | 198 |
+| One model supplied a matching passage | 945 |
+| Local or indicative estimate kept separately | 42 |
+| Conflicting or insufficient evidence held for review | 98 |
+| Market unknown | 2,342 |
+
+Of the 1,143 provisional assignments, 1,039 pointed to one state, 37 to multiple states and 67 to nationwide availability. We counted each offer once. The new reading assigned a market to 724 groups with no previous hint and left 313 earlier hints outside the provisional set.
+
+Among the 2,452 legal-work groups without an earlier classification flag, 692 had a provisional market across 241 domains. Of these, 282 pointed to California alone across 123 domains. This includes regional offers. Provider identity, comparable scope and possible repeats still need review.
+
+### Sources and checks
+
+1. We linked one positive price passage per group to 776 saved fee captures across 768 URLs. We matched 3,400 with the current text reader, 210 with the original HTML reader and 15 with saved text from a timed crawl. The last 15 lacked raw HTML in this inventory. For six long captures we used excerpts around the prices together with the opening and closing text. The original preview had nine records with conflicting provider IDs. We retained both IDs and withheld those office links.
+2. Luna 6 first returned a multiple-state label with only one state in a development case. After clarifying the rule, all five controls passed. We grouped up to ten paid offers per page and kept separate evidence for each. The first pass produced 92 inconsistent unknowns and 36 failed citations. We reread those 128 offers individually and kept the original results. The number with provisional markets rose from 1,045 to 1,143.
+3. We asked Sol 6.2 to read 377 offers independently in 118 batches. We sampled one batch from each of 25 randomly selected domains using seed 1812624. The other batches prioritized conflicts, broad claims, office differences and estimates. Agreement in the random sample rose from 73 to 89 of 96 after correction. Both readers returned unknown for 61. They agreed on 199 of 281 targeted cases. These are consistency checks. We did not obtain independent human labels.
+4. We sought missing address evidence on 81 sites. We found direct contact or about links for 40 and retrieved 37 usable pages. One request timed out, one exceeded the crawl window and one returned 404. Eleven sites gained contact evidence from the new pages. We kept virtual and mailing labels separate and retained all original prices.
+
+**Cost and decision.** The estimated incremental cost was $2.15 of a $15 ceiling at uncached rates for 1,105 Luna and 118 Sol requests. This run enriched the existing inventory. It added no new prices. We kept the price, wording, terms, geography and review flags available for filtering. No firm-level data or benchmark statistics were released.
+
+## 18 December 2026 · Where does the price apply?
+
+**Of 30 listings, 10 had an advertised price tied to a specific market.** One more listing gave a local estimate. We left 19 markets unresolved. We found published contact addresses on 25 sites after setting aside mailing, virtual, unidentified and non-law provider cases. An address alone never put a price on the map.
+
+| Market supported by the offer | Listings |
+|---|---:|
+| California, including regional offers | 4 |
+| Texas | 3 |
+| Florida | 1 |
+| Several named states | 2 |
+| Local estimate, kept separate | 1 |
+| Unresolved | 19 |
+
+A California office advertised a review for buyers of Texas businesses. A provider offering formation nationwide listed a starting price for Florida LLCs. In both cases, the specific offer determined the market. We kept regional restrictions and counted each multistate offer once.
+
+### What changed
+
+Of 2,452 legal-work groups without classification flags, 2,014 lacked a market. The earlier excerpt filter had skipped all records in 1,649 of those groups. This pilot read the full saved fee pages and relevant supporting pages.
+
+Of 15 previously unassigned cases in the pilot, two gained an advertised market, including one development case. A third yielded the local estimate. Of 15 with earlier geographic hints, eight had direct support for an advertised market. The rest stayed unresolved, including all four general US references. A national practice or a free nationwide consultation alone cannot establish where a paid rate applies.
+
+### How we tested it
+
+1. We selected one matching paid quote per site across 30 domains. We included one previously reviewed, duplicate-flagged case as a control. The other 29 came from unflagged legal work. We sampled three single-state hints outside California, three multistate hints, four US mentions, five California hints, six previously checked unknowns and eight skipped by the earlier filter. We used seed 181230, required the quote on the saved page and skipped two sites that failed selection checks. We used 68 saved pages in total. This targeted sample cannot estimate national coverage.
+2. Luna 6 matched four of five initial market decisions. It assigned three states to the Texas transaction based on the firm's broader terms. After we gave the specific offer priority, it matched all five. We froze the rule for the other 25 sites.
+3. Python required exact passages and checked page IDs. Sol 6.2 independently read 29 priced cases covering prior hints, proposed markets, uncertainties and a seeded six-site audit. After evidence checks the two outputs matched on 28, including unknowns. Two cases cited other pages for scope. One provider name failed exact matching and we checked the second extraction against the page.
+4. We inspected the evidence. Five of the 25 held-out outcomes differed from the preliminary reading of excerpts. Fuller text supported four additional locations, including the local estimate. We withdrew one nationwide assumption. This was an internal check. We have no independent human accuracy score.
+5. We fetched one linked contact or about page on each of four sites missing usable address evidence. All four returned. Rechecking those offers added one provider with three office states and revealed a virtual-only practice. No fee market changed.
+
+**Cost and decision.** Estimated at uncached rates, 39 Luna requests and 33 Sol requests cost $0.369 against a $5 cap, including the repeated checks. We kept the underlying inventory unchanged. For the map, separate provider addresses from advertised markets. Retain a review queue for cross-page evidence, filing services, intermediaries and estimates. No benchmark statistic or firm-level data was published.
+
+## 18 December 2026 · Reconciling four collections
+
+**How many offers can we distinguish?** We linked 4,080 monetary records into **3,625 provisional groups across 624 domains**. Of these, 2,452 describe legal work with no outstanding classification flag. The rest include 492 unflagged support services, 33 unflagged products and 648 groups for review. An unflagged offer can still lack a market, an independent provider ID or a comparable scope.
+
+### Sources and overlap
+
+We reused saved evidence. We made no new crawl. The original preview contained 1,361 offers from 220 firms in 40 office states. We checked the copy against the original by SHA-256 and retained all preview IDs. The other collections covered many of the same pages.
+
+| Source in matching order | Input records | Positive amounts in quoted evidence | Groups first seen here |
+|---|---:|---:|---:|
+| Original national preview | 1,361 | 1,361 | 1,361 |
+| All services and markets | 2,344 | 2,344 | 2,105 |
+| California business services | 378 | 372 | 157 |
+| Earlier five-service shortlist | 3 | 3 | 2 |
+| **Total** | **4,086** | **4,080** | **3,625** |
+
+The last column assigns each group to its earliest source in the table. Changing the order changes that attribution. Five percentage or surcharge records and one zero-dollar listing remain in the evidence file. They did not go to either model. We combined 455 repeat rows in 380 groups, including 62 groups linking the original preview to later collections. The 309 groups still flagged as possible repeats prevent a definitive unique count.
+
+### Classification and matching
+
+1. We tested ten examples against earlier human decisions. Both readers passed the service and product checks on all ten and kept two entity types separate at the same price while linking each to its repeated listing. This small development test does not estimate overall accuracy.
+2. Python checked for a positive amount in the saved quote and grouped possible matches by website and normalized amount. A dollar symbol and USD shared a matching bucket. Luna 6 classified service, practice, offer type, fee basis, unit and scope. A second grouping step organized 1,930 detailed labels into 69 service families for filtering. The original wording stays available.
+3. Sol 6.2 read 2,099 monetary records independently. These covered 1,807 potential matches, 241 additional fee or type conflicts and 51 further random audit records. Sol then checked fuller excerpts for 1,562 flagged or disputed records alongside 423 related records. These stages overlap. No empty extraction batch went to Sol.
+4. We linked records when the readers agreed on the match and the group passed checks for conflicting terms, units, types and market hints. Separate original preview IDs stayed separate. A duplicate flag with an explicit agreed link counted as a match when the checks passed. Disputed links stayed visible. One domain can contain multiple providers. Different sites, amount formats or range endpoints can hide repeats.
+5. We checked 1,616 location records against the saved passages. Office state and fee market are separate. The market field is a lead for review. A US reference can describe federal work. The collection does not provide a representative sample of national prices.
+
+### Review and coverage
+
+| Primary question | Groups |
+|---|---:|
+| Does another listing describe this offer? | 309 |
+| What amount or billing basis applies? | 127 |
+| What work does the fee cover? | 107 |
+| Who provides the service? | 95 |
+| Which services share the price? | 5 |
+| Should this record be excluded? | 5 |
+
+The possible repeats form 115 domain-and-amount sets. We retained all source rows and linked the related IDs for review.
+
+A random audit used 80 monetary records sampled without replacement from sorted source IDs with seed 18122026. The readers agreed on offer type for 77, billing basis for 72 and the review flag for 60. Agreement cannot establish accuracy. We did not test pages with no detected offers in this run.
+
+Only 503 groups had a single state hint, including 404 in California. The remaining groups had no established market (2,893), a US reference (184) or multiple markets (45). We screened for fixed legal work with no classification flag, a single state hint, dollar pricing and no time or page rate. California LLC formation was the only detailed state and service pairing to reach five domains. The seven listings include discounts, a two-entity package and differences in filing fees. We withheld the median. The next check is provider independence and equivalent scope.
+
+### Cost and corrections
+
+The estimated incremental cost was **$3.94 of $25**. The shared ledger reserved each request before dispatch and recorded all 824 replies at uncached rates. Luna accounted for about $0.44 and Sol for $3.50. That is about $0.0016 per unflagged legal-work group for this reconciliation alone. Earlier discovery and extraction, human time and future review are excluded.
+
+The first verification attempt expected a service field that the shorter response format omitted. We fixed the validator and repeated the checks. The estimate includes all 23 discarded replies, about $0.21. We also split one 18-record location batch after its IDs failed to reconcile. The results above include the recovered records. No firm-level dataset or benchmark statistic was released.
+
 ## 18 December 2026 · All legal services and markets
 
 **Result.** Sol found evidence of a paid offer for 2,344 amounts across 400 domains. On 684 records across 153 domains, both models also agreed on the service label, price wording and whether the offer was a service or a product. Those 684 include 670 services and 14 products. The estimated API cost was **$13.71 of $25**.
