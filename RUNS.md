@@ -4,6 +4,103 @@
 
 Each entry records the question, source population, selection rules, checks, cost and decision. For future runs, write the plan before spending, replay the routing on saved examples, then reconcile the results against the request ledger. Record failed experiments and changes alongside successful ones.
 
+## 18 December 2026 · Master register and official sources
+
+**Which firms have we already checked, and where can we find more?** We connected existing crawl logs, saved pages and price evidence to a private SQLite register. In parallel we checked public bar and court sources for all 50 states and DC. This run added no prices. It used no paid APIs and submitted no records requests.
+
+### What the register tracks
+
+| Unit | Count | Meaning |
+|---|---:|---|
+| Website hosts | 19,133 | Across the California leads and other collections, with leading www normalized |
+| Provisional candidates | 19,024 | Working IDs for linking sources. One candidate can have several websites and one site can represent several firms |
+| Crawl attempts | 21,626 | Includes retries and failures, with a separate log for 44 contact checks and 22 saved-page replays |
+| Saved pages | 21,519 | The earlier all-services inventory across 7,681 hosts |
+| Offer groups | 3,625 | Across 624 hosts and 623 candidate IDs. Original wording and the 4,086 source rows are preserved |
+| North Carolina organization rows | 5,433 | Staged separately. No addition to the candidate count |
+
+The register retains listing IDs, names, offices, aliases, timestamps, failures, page hashes and references to price evidence. The latest attempt and the last successful capture are separate. Office location and the market for a fee remain separate. Unknown timestamps stay blank. These counts do not establish a population of independent law firms.
+
+**Identity checks.** A prior provider ID connects two hosts in the original preview. A shared hosting service can also put unrelated firms under one parent domain. We split 36 legacy groups where hosts lacked a common normalized name. This added 102 provisional records while preserving the original groups. Across the offer inventory, 76 hosts had multiple provider labels. They need a check before counting independent providers.
+
+For future firm imports, we check the source and registration ID first. For new IDs we require a consistent name to link a website. Conflicting records, exact same-state name matches without a link and individual attorneys go to review. The register retains unmatched firms without URLs. A synthetic import tested repeats, a website change, a name collision, conflicting providers, an individual and a missing link. Replaying the historical import produced the same progress file. We checked database integrity, source links and totals. No independent accuracy audit ran.
+
+### California coverage correction
+
+The earlier first pass accounted for all 18,611 Foursquare groups. That hid gaps because the crawler could mark an entire group as seen after one attempt. We matched the 24,523 accepted listings to **18,821 website hosts**. Of those, 18,576 have a direct crawl attempt in the available logs. The remaining 245 fall into three groups.
+
+| Missing direct attempt | Hosts |
+|---|---:|
+| Earlier price or page evidence exists | 14 |
+| Another host on the same candidate was attempted | 108 |
+| Check prior history and URL first | 123 |
+
+After separating unrelated sites under shared domains, the California list has 18,713 provisional candidates. The corrected match links 7,599 of them to saved pages and 393 to 1,973 provisional offer groups. The earlier count of 7,600 used broad parent-domain matching. A California directory lead does not establish where a price applies. A failed crawl does not count as a website with no published fees.
+
+### Official source checks by jurisdiction
+
+**North Carolina is the first place to test matching.** Its [active organizations table](https://portal.ncbar.gov/Verification/corpList.aspx) has 5,433 distinct name strings. Twelve match existing names after normalization. All 12 remain separate pending stronger evidence. The other rows may also overlap. No website field appears in the table.
+
+We found two more entity programs, one downloadable lawyer dataset, five lawyer searches with firm filters and 32 other lawyer or member routes. Ten jurisdictions remain unresolved. These categories describe the strongest evidence we found on this pass. No claim of completeness or permission for bulk reuse follows from public access.
+
+We logged 186 URL checks across 51 jurisdictions, including failed requests. We retained snapshots and hashes privately when a page loaded. We used the earlier browser inspection for New York’s field list and California’s [LLP program](https://www.calbar.ca.gov/legal-professionals/entities/limited-liability-partnerships). Some sources below establish that a search exists without demonstrating its results. Bulk access, website fields and reuse terms remain unknown unless specified. Where a source did not load, the table identifies the attempted route.
+
+| Jurisdiction | Best evidence | What we found |
+|---|---|---|
+| [AK](https://alaskabar.org/for-lawyers/member-directories/) | Lawyer route | The bar links to a directory of Alaska lawyers. |
+| [AL](https://members.alabar.org/Member_Portal/Member_Portal/Member-Search.aspx) | Firm filter | Member search includes a firm field. Results are people. |
+| [AR](https://arcourts.gov/administration/professional-programs) | Lawyer route | Court links to rosters and an attorney search. Roster retrieval failed. |
+| [AZ](https://www.azbar.org/for-legal-professionals/practice-tools-management/member-directory/) | Firm filter | The professional directory accepts a firm or company name. |
+| [CA](https://www.calbar.ca.gov/legal-professionals/entities/law-corporations-program) | Entity program | Separate law corporation and LLP programs. Request both lists separately. Neither covers every sole practice. |
+| [CO](https://www.coloradolegalregulation.com) | Lawyer route | The regulator covers attorneys and licensed legal paraprofessionals. Its LLP search label alone does not establish partnership coverage. |
+| CT (www.jud.ct.gov) | Unresolved | The judicial branch attorney and firm inquiry failed the TLS handshake. Check the firm search manually. |
+| [DC](https://my.dcbar.org/memberdirectory) | Lawyer route | The DC Bar provides member search. |
+| [DE](https://courts.delaware.gov/supreme/) | Lawyer route | The Supreme Court links to a public lawyer database. |
+| FL (www.floridabar.org) | Unresolved | The bar directory could not be checked because its robots request returned 403. |
+| [GA](https://www.gabar.org/member-directory/) | Lawyer route | The bar provides a member directory. |
+| [HI](https://hsba.org/find-a-lawyer) | Lawyer route | The bar links to a member directory. |
+| [IA](https://www.iowacourts.gov) | Lawyer route | The court links to attorney search. Use the court page because the target URL carries a session identifier. |
+| [ID](https://isb.idaho.gov/licensing-mcle/attorney-roster-search/) | Lawyer route | State Bar roster accepts a last name or its beginning. |
+| [IL](https://www.illinoiscourts.gov/eservices/certificate-of-registration-pursuant-to-supreme-court-rule-721/) | Entity program | The court describes certificates for specified firm structures. Public roster access remains unconfirmed. |
+| IN (portal.courts.in.gov) | Unresolved | Could not verify the roll in the court portal. General help pages did not establish a firm list. |
+| [KS](https://directory-kard.kscourts.gov/) | Lawyer route | Supreme Court attorney directory. |
+| [KY](https://kybar.org/For-Members/Membership-Information-and-Requests/Mailing-List-Request) | Lawyer route | The bar restricts who may obtain its mailing lists and how they may use them. No benchmark permission assumed. |
+| [LA](https://www.lsba.org/MD321654/MembershipDirectory.aspx) | Lawyer route | State bar membership directory. |
+| [MA](https://www.massbbo.org/s/attorney-lookup) | Unresolved | The Board of Bar Overseers lookup returned a loading shell. State guidance covered referrals. |
+| MD (www.mdcourts.gov) | Unresolved | The court lookup could not be checked because its robots request returned 403. |
+| [ME](https://www.mebaroverseers.org) | Lawyer route | The board links to an attorney directory. The destination could not be checked. |
+| [MI](https://www.michbar.org) | Firm filter | The bar describes a firm filter. The separate [address list page](https://www.michbar.org/About-Us/Contact-Us/Member-Address-Lists) concerns judicial campaigns. |
+| [MN](https://lro.mn.gov/for-the-public/lawyer-registration-database-search-public/) | Lawyer route | The registration office links to its lawyer database. |
+| [MO](https://mobar.org/site/For_the_Public/Official_Directory_of_Lawyers/site/content/For-the-Public/Lawyer_Directory.aspx) | Lawyer route | The bar links to its official directory of lawyers. |
+| [MS](https://msbar.org/for-attorneys/membership-status-enrollment/) | Lawyer route | The bar describes address list rental for law-related use under an agreement. Phone numbers and bar numbers are excluded. |
+| [MT](https://www.montanabar.org/For-Attorneys/Attorney-Directory) | Lawyer route | Bar attorney directory. |
+| [NC](https://portal.ncbar.gov/Verification/corpList.aspx) | Entity list | Active organizations table contains names, responsible parties and approval dates. No website column. The separate [roster report](https://portal.ncbar.gov/Verification/roster.aspx) says content is pending. |
+| [ND](https://www.sband.org/home) | Unresolved | The court lookup could not be verified. The association offers a lawyer finder. |
+| [NE](https://www.nebar.com) | Lawyer route | The association links to the judicial attorney roster. The destination requires JavaScript. |
+| [NH](https://www.nhbar.org) | Lawyer route | The bar links to member lookup and an attorney verification request. |
+| NJ (www.njcourts.gov) | Unresolved | Court page returned 403. Association resources do not establish regulatory coverage. |
+| [NM](https://www.sbnm.org/For-Public/I-Need-a-Lawyer/Online-Bar-Directory) | Lawyer route | The bar provides an online member directory. |
+| [NV](https://nvbar.org/for-the-public/find-a-lawyer/) | Lawyer route | The state bar links to an attorney directory. |
+| [NY](https://data.ny.gov/Transparency/NYS-Attorney-Registrations/eqw2-r5nb) | Download | Court data lists attorneys with office names and addresses. The 20 fields contain no website. Includes retirees and out-of-state attorneys. |
+| [OH](https://www.supremecourt.ohio.gov/attorneys/attorney-registration/atty-registration-faqs/) | Lawyer route | The court links to [attorney search](https://www.supremecourt.ohio.gov/AttorneySearch/). Its corporate registration FAQ covers corporate counsel. |
+| [OK](https://www.okbar.org/findalawyer/) | Lawyer route | Bar directory and member verification routes. |
+| [OR](https://www.osbar.org/index.html) | Lawyer route | The licence directory accepts name, bar number and city. |
+| [PA](https://www.padisciplinaryboard.org/for-the-public/find-attorney) | Lawyer route | The disciplinary board offers searches by name, ID, city or county. |
+| [RI](https://www.courts.ri.gov/attorney-resources/Pages/Attorney-Registration.aspx) | Lawyer route | The judiciary describes its master roll of attorneys. Public export remains unknown. |
+| [SC](https://www.scbar.org/for-lawyers/quicklinks/member-directory/) | Lawyer route | The bar points to court attorney search for public status checks. The target excludes this crawler. |
+| [SD](https://ujs.sd.gov/for-attorneys/) | Unresolved | The judiciary page lists attorney resources and specialist appointments. A general roster remains unverified. |
+| [TN](https://www.tba.org) | Unresolved | The association provides member search. Access to the disciplinary board could not be verified. |
+| [TX](https://www.texasbar.com) | Lawyer route | The state bar offers Find a Lawyer. Individual search fields were not verified. |
+| [UT](https://www.utahbar.org) | Lawyer route | The bar links to a joint attorney and LPP directory. The destination excludes this crawler. |
+| [VA](https://vsb.org/Shared_Content/Directory/va-lawyer-directory.aspx) | Lawyer route | The bar directory accepts name and bar ID and distinguishes membership types. |
+| [VT](https://www.vtbar.org/find-a-lawyer/) | Unresolved | The association offers a directory. The court register remains unverified. |
+| [WA](https://www.mywsba.org/PersonifyEbusiness/LegalDirectory.aspx) | Lawyer route | The directory covers several licensed professions. The [public records page](https://www.wsba.org/about-wsba/contact-us/public-records) is a separate route. |
+| [WI](https://lawyerhistory.wicourts.gov/) | Firm filter | The court status and history form includes a law firm field. |
+| [WV](https://mywvbar.org/membership-search-members) | Lawyer route | Membership search is public. A PDF directory link alone does not establish bulk reuse. |
+| [WY](https://www.wyomingbar.org/news-publications/wyoming-state-bar-legal-directory/) | Firm filter | The bar describes firm and county searches. It discontinued the printed directory. |
+
+The next comparison should count previously unseen firm websites and source-backed offers per 100 new hosts and per dollar, using the same crawl and extraction process for both sources. Keep duplicate leads, failed access and missing URLs visible in that comparison.
+
 ## 18 December 2026 · Geography across 624 websites
 
 **We kept all 3,625 offer groups.** We found contact addresses on 538 domains and provisional fee markets for 1,143 groups on 298 domains. The two fields answer different questions. A provider can advertise a price outside the state where it has an office.
