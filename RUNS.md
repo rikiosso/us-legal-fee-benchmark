@@ -4,6 +4,130 @@
 
 Each entry records the question, source population, selection rules, checks, cost and decision. For future runs, write the plan before spending, replay the routing on saved examples, then reconcile the results against the request ledger. Record failed experiments and changes alongside successful ones.
 
+## 19 December 2026 · Distinct legal fees by state across all collections
+
+**2,008 distinct advertised legal fees across 707 websites passed automated review.** Of these, 739 had direct evidence for at least one state. The remaining 1,269 relied on explicit service coverage. These counts describe the saved sample. They do not measure how often firms publish prices or establish comparable market rates.
+
+A direct link ties the offer, fee schedule or specific work to the state or an unambiguous locality. Coverage means the firm explicitly serves that area and the service fits. A listing, office, licence or generic nationwide claim alone did not qualify. Where reviewers differed on the strength of the link, we used coverage. 124 offers qualified in multiple jurisdictions, giving 2,175 state assignments. Each counts once nationally. Zero means no qualifying record in this review.
+
+| State | Fees | Direct | Coverage | Websites |
+|---|---:|---:|---:|---:|
+| CA | 728 | 203 | 525 | 245 |
+| TX | 102 | 62 | 40 | 38 |
+| NC | 88 | 14 | 74 | 30 |
+| FL | 76 | 34 | 42 | 28 |
+| MT | 74 | 21 | 53 | 6 |
+| NY | 63 | 28 | 35 | 16 |
+| TN | 61 | 19 | 42 | 15 |
+| WA | 56 | 24 | 32 | 22 |
+| MO | 52 | 34 | 18 | 15 |
+| AZ | 45 | 18 | 27 | 15 |
+| IL | 40 | 13 | 27 | 14 |
+| NV | 40 | 30 | 10 | 12 |
+| VA | 35 | 18 | 17 | 15 |
+| PA | 34 | 2 | 32 | 12 |
+| UT | 34 | 15 | 19 | 19 |
+| NM | 33 | 8 | 25 | 13 |
+| AL | 32 | 19 | 13 | 15 |
+| ID | 32 | 1 | 31 | 12 |
+| MN | 31 | 3 | 28 | 9 |
+| OR | 31 | 21 | 10 | 14 |
+| CO | 29 | 6 | 23 | 9 |
+| OK | 29 | 6 | 23 | 10 |
+| KY | 28 | 25 | 3 | 9 |
+| IA | 24 | 3 | 21 | 10 |
+| KS | 24 | 14 | 10 | 4 |
+| GA | 23 | 11 | 12 | 14 |
+| SC | 23 | 16 | 7 | 9 |
+| MD | 21 | 14 | 7 | 12 |
+| MI | 21 | 4 | 17 | 7 |
+| ND | 21 | 1 | 20 | 4 |
+| NJ | 21 | 6 | 15 | 7 |
+| WV | 20 | 2 | 18 | 5 |
+| CT | 19 | 10 | 9 | 9 |
+| LA | 17 | 5 | 12 | 9 |
+| OH | 17 | 6 | 11 | 9 |
+| MS | 16 | 7 | 9 | 10 |
+| WI | 16 | 7 | 9 | 12 |
+| DE | 15 | 10 | 5 | 11 |
+| MA | 15 | 10 | 5 | 7 |
+| VT | 15 | 11 | 4 | 4 |
+| ME | 14 | 3 | 11 | 7 |
+| IN | 10 | 7 | 3 | 8 |
+| WY | 9 | 2 | 7 | 7 |
+| HI | 8 | 6 | 2 | 5 |
+| NE | 7 | 4 | 3 | 5 |
+| AK | 6 | 1 | 5 | 3 |
+| DC | 6 | 1 | 5 | 4 |
+| RI | 6 | 3 | 3 | 3 |
+| NH | 4 | 1 | 3 | 3 |
+| AR | 3 | 1 | 2 | 3 |
+| SD | 1 | 0 | 1 | 1 |
+
+### How we counted
+
+We combined 8,448 prior records, already including the original preview, with 6,136 overnight observations. We held 362 for source, quotation or amount issues. Luna 6 classified 14,222 records. Early batches with invalid responses were set aside and retried with a required field for each row. Sol 6.2 independently read 3,474 priced candidates backed by matched passages. Both readings had to support the same jurisdiction and compatible terms.
+
+Sol then audited 2,729 candidates grouped by website, provider aliases and amount. A further Sol pass checked 575 surviving records that shared a provider group and amount with another record, including repeats spanning different batches. We excluded 436 identified repeats and held the rest that failed the final checks. We kept distinct services, units and tiers. An intact range or an offer with alternatives counts once. Unrelated bundles, products, nonlawyer services and unresolved cases stay outside the totals. We kept the source links, excerpts and decisions privately.
+
+The California count replaces the earlier California-only estimate for this snapshot. We reran the review across all markets using different excerpts and stricter agreement on fee terms. Changes reflect both new evidence and reclassification. These are automated decisions before human sampling. Missed aliases, ambiguous terms and incomplete pages can affect the result.
+
+Estimated additional API cost was **USD 13.89** including pilot calls and failed attempts under a USD 25 ceiling. No fresh crawling.
+
+## 19 December 2026 · Nationwide collection
+
+**36,907 distinct websites processed across 51 listing jurisdictions.** We saved 78,816 pages from 20,676 websites. Completed reviews covered 6,720 candidate amounts. Sol supported 6,136 observations, including 5,653 where both readings identified paid services. These are observations before cross-run deduplication and market verification. We held 2 unfinished or failed jobs separately.
+
+We rotated public Overture leads across states, revisited California websites and followed unused links. Previously registered domains and protected evaluation records were excluded from fresh discovery. The crawler checked access rules and saved source bytes. Luna 6 extracted offers. Sol 6.2 received only positive amounts with a matching price and source passage. We kept products separate and assigned no fee market from a listing alone.
+
+The estimated cost including pilots, retries and outstanding reservations was USD 37.0598 within a shared USD 100 limit. Final worker status was time reached. No individual prices were published.
+
+## 19 December 2026 · California fees across saved collections
+
+**595 distinct advertised offers across 198 websites passed the automated review.** For 265, the offer, service or fee page directly linked the work to California. For 330, the firm expressly served a California market and we found no conflicting restriction. Use the first group for the stricter geographic definition. An office address alone did not qualify.
+
+| Pricing basis | Offers |
+|---|---:|
+| Fixed | 431 |
+| Starting price | 81 |
+| Hourly | 48 |
+| Range | 21 |
+| Recurring | 14 |
+
+We reviewed 8,448 records from 1,246 domains. These comprised 3,625 previously reconciled groups including the national preview, 125 observations from the California and North Carolina follow-up and 4,698 observations from the California Overture passes. The original 1,361 preview offers are already represented in the earlier groups. We used saved pages and kept evaluation examples separate.
+
+We matched quotations and dollar amounts against saved text. We held 54 records at this step. Luna 6 returned usable classifications for 8,385 records. Nine repeated inputs remained unresolved after individual retries. In the five-site pilot, a California tax reference had been mistaken for evidence of a fee market. We tightened the rule before scaling.
+
+Sol 6.2 independently reviewed 999 priced candidates with matching geographic passages. Of these, 840 passed to a further Sol review grouped by domain, provider name and amount. We excluded 91 repeats and held three more possible repeats. We kept different tiers, terms and services separate. A range counts once. A package does not establish prices for its components.
+
+The estimated incremental API cost was **USD 3.97** including tests and retries. The ledger includes USD 0.011 for 22 attempts without a validated result. These are automated inventory decisions. Provider aliases and service boundaries may still affect the count. The offers cover different services and billing terms and cannot be pooled into a statewide median.
+
+## 18 December 2026 · California coverage and API expense
+
+**Estimated API cost for the run was USD 19.24.** Luna 6 used USD 6.517 across 12,364 requests. Sol 6.2 used USD 12.719 across 1,095. The 17 batches finished in 107 minutes under one USD 25 ceiling. The estimate includes pilots and retries. Recorded token usage accounts for USD 19.219 and we included USD 0.017 for four requests with unconfirmed usage.
+
+**442 additional sites published amounts we could substantiate**, bringing the California Overture total from 147 to 589. We processed 9,927 distinct hosts and saved 24,508 pages from 5,892 of them. Of 4,028 supported observations on 488 sites, both models identified 3,069 paid services and 812 products. They differed on type for 147 rows.
+
+The models also agreed on the service label and exact price wording for **1,074 service observations across 219 sites**. We kept those separate from reconciled offers. Repeat listings, provider identity and the market where each fee applies still need review. One forms catalogue alone supplied 509 product observations in the fee and booking pass.
+
+| Group | Hosts processed | Pages saved | Prices checked | Amounts supported | Close matches including products | Sites with support |
+|---|---:|---:|---:|---:|---:|---:|
+| Unknown status | 1,311 | 1,523 | 229 | 190 | 70 | 43 |
+| Broader category, legal name | 1,923 | 1,962 | 149 | 106 | 47 | 29 |
+| Other screened legal services | 4,592 | 4,910 | 2,276 | 1,698 | 559 | 233 |
+| Deeper follow-up | 5,744 | 12,329 | 1,132 | 890 | 302 | 228 |
+| Remaining fee and booking links | 465 | 607 | 1,142 | 838 | 218 | 47 |
+| Service and FAQ links | 1,379 | 2,855 | 209 | 165 | 52 | 58 |
+| Sitemap links | 1,534 | 322 | 176 | 141 | 59 | 17 |
+
+**What deeper crawling added.** The first three groups yielded 8,395 pages on 4,042 of 7,826 new sites. They produced supported prices on 305 sites. Following links on new and previous sites added 95 sites with their first supported price. The targeted passes added 12 from fee and booking links, 21 from service and FAQ links and 9 from sitemaps. The last four rows revisit earlier sites. One malformed URL interrupted a follow-up visit, excluded from the table.
+
+The first group covers Overture attorney or law firm listings with unknown operating status. Across all passes these 1,311 sites produced 343 supported observations on 65 sites, up from 190 on 43. We saved pages on 715 of the 1,311. Both models classified 315 observations on 64 of these sites as paid services. We also screened 8,960 broader legal-service leads, setting aside 1,220 ambiguous listings, 1,047 with activity concerns and 178 possible aliases. We prioritised open listings with names suggesting legal work. 5,147 California Overture hosts remain outside the register, including held listings.
+
+**Checks.** We respected robots rules, paced public HTTPS requests and saved up to three pages per visit. We used earlier captures to find new links and exclude repeated text. Luna received 24,508 pages after HTML checks. It flagged 947 readings as potentially incomplete. We lacked full response coverage on 4 pages.
+
+Sol received only IDs, positive amounts and excerpts for paid offers Luna found in the source. Sol checked 5,313 candidates. We reconstructed all 1,095 Sol requests against the ledger. None were empty. We repeated 15 item checks after 3 responses failed to match the requested IDs. One batch paused on repeated text. We verified the page IDs and identical passages at different positions before reusing the readings.
+
 ## 18 December 2026 · California leads missed by the firm name filter
 
 **71 additional websites showed evidence of paid offers.** Across both California Overture groups and the deeper follow-up, 147 of 5,284 websites have at least one supported amount. The 670 observations can include repeats and products. Firm identity, service scope and the market where a fee applies still need verification.
