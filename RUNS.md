@@ -7,7 +7,7 @@ Each entry records the question, source population, selection rules, checks, cos
 <!-- begin finish22 -->
 ## 22 December 2026 · Final 3,030 queued pages
 
-**In progress at 2026-12-22 16:12:49 UTC.** Can we recover additional distinct fees from the 3,030 untouched pages left in the 9,843-page pass below? The 753 partial reviews stay separate. Other saved pages supply context only. No new crawling.
+**Finished with exceptions at 2026-12-22 16:32:57 UTC.** Can we recover additional distinct fees from the 3,030 untouched pages left in the 9,843-page pass below? The 753 partial reviews stay separate. Other saved pages supply context only. No new crawling.
 
 1. Reopen saved evidence and check its hash. Terra reads the page. Code checks the amount and verbatim quote before Sol verifies a candidate. A supported observation may still be a product or a repeated fee.
 2. In phase 3, Luna classifies paid legal work and checks the market. Sol checks qualifying records. Require agreement on billing basis and documented state coverage. Distinguish direct fee evidence from explicit service territory. Audit scope, terms and possible repeats within this batch and against the 5,557 previously accepted fees. These are automated decisions.
@@ -17,15 +17,15 @@ The run uses overlapping sections on price-dense pages and holds candidates with
 
 | Saved page status | Count |
 |---|---:|
-| Completed without flagged issues | 1,611 |
-| Partial review | 186 |
-| In progress | 24 |
-| Queued | 1,209 |
+| Completed without flagged issues | 2,700 |
+| Partial review | 330 |
+| In progress | 0 |
+| Queued | 0 |
 | Failed or deferred | 0 |
 
-Processed pages yielded 2,073 candidates sent to Sol and 1,871 supported observations. The latest completed phase 3 pass covered 1,498 new service observations and added **123 distinct fees**. The combined total is 5,680 across 1,842 domains. Of these fees, 2,072 have direct state evidence and 3,608 rely on service territory alone. State counts may overlap.
+Processed pages yielded 4,603 candidates sent to Sol and 4,219 supported observations. The latest completed phase 3 pass covered 3,844 new service observations and added **297 distinct fees**. The combined total is 5,854 across 1,888 domains. Of these fees, 2,117 have direct state evidence and 3,737 rely on service territory alone. State counts may overlap.
 
-**Separate $45 API cap.** Estimated charges including pending reservations and uncertain calls total $22.4029, with $21.2582 against $38.25 for extraction and $1.1447 against $6.75 for phase 3. Successful calls alone account for $19.7357. Retries count against the same limits. Unfinished work remains saved.
+**Separate $45 API cap.** Estimated charges including pending reservations and uncertain calls total $37.0019, with $34.1269 against $38.25 for extraction and $2.8750 against $6.75 for phase 3. Successful calls alone account for $36.8072. Retries count against the same limits. Unfinished work remains saved.
 <!-- end finish22 -->
 
 <!-- begin day22 -->
