@@ -4,10 +4,34 @@
 
 Each entry records the question, source population, selection rules, checks, cost and decision. For future runs, write the plan before spending, replay the routing on saved examples, then reconcile the results against the request ledger. Record failed experiments and changes alongside successful ones.
 
+<!-- begin finish22 -->
+## 22 December 2026 · Final 3,030 queued pages
+
+**In progress at 2026-12-22 16:12:49 UTC.** Can we recover additional distinct fees from the 3,030 untouched pages left in the 9,843-page pass below? The 753 partial reviews stay separate. Other saved pages supply context only. No new crawling.
+
+1. Reopen saved evidence and check its hash. Terra reads the page. Code checks the amount and verbatim quote before Sol verifies a candidate. A supported observation may still be a product or a repeated fee.
+2. In phase 3, Luna classifies paid legal work and checks the market. Sol checks qualifying records. Require agreement on billing basis and documented state coverage. Distinguish direct fee evidence from explicit service territory. Audit scope, terms and possible repeats within this batch and against the 5,557 previously accepted fees. These are automated decisions.
+3. Before starting, replay eight pages, reproduce the 5,557 prior IDs offline and test concurrent budget reservations across restarts. Start with three live page workers before scaling to 24. Keep partial reviews separate from complete ones.
+
+The run uses overlapping sections on price-dense pages and holds candidates with incomplete quotes. Concurrency drops as remaining extraction funds fall. Phase 3 runs alongside extraction and checks the final batch after extraction closes.
+
+| Saved page status | Count |
+|---|---:|
+| Completed without flagged issues | 1,611 |
+| Partial review | 186 |
+| In progress | 24 |
+| Queued | 1,209 |
+| Failed or deferred | 0 |
+
+Processed pages yielded 2,073 candidates sent to Sol and 1,871 supported observations. The latest completed phase 3 pass covered 1,498 new service observations and added **123 distinct fees**. The combined total is 5,680 across 1,842 domains. Of these fees, 2,072 have direct state evidence and 3,608 rely on service territory alone. State counts may overlap.
+
+**Separate $45 API cap.** Estimated charges including pending reservations and uncertain calls total $22.4029, with $21.2582 against $38.25 for extraction and $1.1447 against $6.75 for phase 3. Successful calls alone account for $19.7357. Retries count against the same limits. Unfinished work remains saved.
+<!-- end finish22 -->
+
 <!-- begin day22 -->
 ## 22 December 2026 · Remaining saved pages
 
-**In progress at 2026-12-22 11:31:24 UTC.** This pass covers only the 9,843 currency pages left from the nationwide crawl below. It includes 9,810 untouched pages, 32 failed pages and one deferred page. No new crawling. Other saved pages supply context only.
+**Stopped at 2026-12-22 12:45:03 UTC.** This pass covers only the 9,843 currency pages left from the nationwide crawl below. It includes 9,810 untouched pages, 32 failed pages and one deferred page. No new crawling. Other saved pages supply context only.
 
 1. Reopen saved evidence and check its hash. Terra reads the page. Code checks the amount and verbatim quote before Sol verifies a candidate. A supported observation may still be a product or a repeated fee.
 2. In phase 3, Luna classifies paid legal work and checks the market. Sol checks qualifying records. Require agreement on billing basis and documented state coverage. Distinguish direct fee evidence from explicit service territory. Audit scope, terms and possible repeats within this batch and against the 4,692 previously accepted fees. These are automated decisions.
@@ -15,17 +39,19 @@ Each entry records the question, source population, selection rules, checks, cos
 
 The first three retries hit the 4,096-token output limit. We paused the pilot, retained its costs and added overlapping sections for pages with more than 20 dollar amounts per window. We checked full text coverage on 45 saved pages. The revised pilot starts with previously untouched pages. Quotes still have to match the saved source. The first restart exposed separate proof caches for extraction and verification. The guard deferred those pages before sending them to Sol. We aligned the caches, tested valid and altered excerpts and resumed with the same spending ledgers. Earlier pilot charges are checked against their original evidence. Reprocessed pilot results replace the provisional counts.
 
+At the next pause, 721 pages had full or partial results. One section cut through a five-digit amount. The full excerpt check blocked the shortened amount before verification. We changed the handling to isolate that candidate, replayed the saved evidence and resumed the same ledgers. The 255 additions at that checkpoint are included in the cumulative results below.
+
 | Saved page status | Count |
 |---|---:|
-| Completed without flagged issues | 443 |
-| Partial review | 70 |
-| In progress | 24 |
-| Queued | 9,306 |
+| Completed without flagged issues | 6,060 |
+| Partial review | 753 |
+| In progress | 0 |
+| Queued | 3,030 |
 | Failed or deferred | 0 |
 
-Processed pages yielded 1,994 candidates sent to Sol and 1,893 supported observations. The latest completed phase 3 pass covered 1,331 new service observations and added **180 distinct fees**. The combined total is 4,872 across 1,595 domains. Of these fees, 1,819 have direct state evidence and 3,053 rely on service territory alone. State counts may overlap.
+Processed pages yielded 12,569 candidates sent to Sol and 11,496 supported observations. The latest completed phase 3 pass covered 10,240 new service observations and added **865 distinct fees**. The combined total is 5,557 across 1,793 domains. Of these fees, 2,043 have direct state evidence and 3,514 rely on service territory alone. State counts may overlap.
 
-**Separate $100 API cap.** Estimated charges including pending reservations and uncertain calls total $15.8853, with $14.1741 against $85 for extraction and $1.7112 against $15 for phase 3. Successful calls alone account for $13.0715. Retries count against the same limits. Unfinished work remains saved.
+**Separate $100 API cap.** Estimated charges including pending reservations and uncertain calls total $91.3466, with $82.5996 against $85 for extraction and $8.7470 against $15 for phase 3. Successful calls alone account for $91.1331. Retries count against the same limits. Unfinished work remains saved.
 <!-- end day22 -->
 
 <!-- begin night22 -->
